@@ -75,14 +75,26 @@ function(add_mrs_library target source)
     dynamicedt3d
   )
 
-  ament_target_dependencies(${target}
-    ${DEPENDENCIES}
+  target_link_libraries(${target}
+    rclcpp::rclcpp
+    rclcpp_components::component
+    mrs_lib::mrs_lib
+    ${mrs_msgs_TARGETS}
+    ${mrs_modules_msgs_TARGETS}
+    mrs_subt_planning_lib::MrsSubtPlanningLib_Planner
+    ${nav_msgs_TARGETS}
+    ${octomap_msgs_TARGETS}
+    ${octomap_ros_LIBRARIES}
+    ${std_msgs_TARGETS}
+    ${geometry_msgs_TARGETS}
   )
 
   target_include_directories(${target}
     PUBLIC
       $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
       $<INSTALL_INTERFACE:include>
+      ${octomap_ros_INCLUDE_DIRS}
+      ${DYNAMICEDT3D_INCLUDE_DIRS}
   )
 
   target_compile_definitions(${target}
